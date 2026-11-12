@@ -1,45 +1,46 @@
 -- ~/.config/nvim/lua/options.lua
 
-local opt = vim.opt
-
 -- Indentation
-opt.tabstop = 4 -- number of spaces a <Tab> displays
-opt.shiftwidth = 4 -- indentation width for >>, <<, ==, etc.
-opt.softtabstop = 4 -- spaces inserted/deleted when pressing Tab/Backspace
-opt.expandtab = true -- use spaces instead of literal tabs
-opt.smartindent = true
+vim.opt.tabstop = 4 -- number of spaces a <Tab> displays
+vim.opt.shiftwidth = 4 -- indentation width for >>, <<, ==, etc.
+vim.opt.softtabstop = 4 -- spaces inserted/deleted when pressing Tab/Backspace
+vim.opt.expandtab = true -- use spaces instead of literal tabs
+vim.opt.smartindent = true
 
 -- Line length
-opt.colorcolumn = "100"
+vim.opt.colorcolumn = "100"
 
 -- Line numbers
-opt.number = true
-opt.relativenumber = true
+vim.opt.number = true
+vim.opt.relativenumber = true
 
 -- Search
-opt.ignorecase = true
-opt.smartcase = true
-opt.hlsearch = true
-opt.incsearch = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
 
 -- Editing
-opt.wrap = false
-opt.cursorline = true
-opt.scrolloff = 8
-opt.sidescrolloff = 8
+vim.opt.wrap = false
+vim.opt.cursorline = true
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
 
 -- Splits
-opt.splitright = true
-opt.splitbelow = true
+vim.opt.splitright = true
+vim.opt.splitbelow = true
 
 -- Undo
-opt.undofile = true
+vim.opt.undofile = true
 
 -- Clipboard
-opt.clipboard = "unnamedplus"
+vim.opt.clipboard = "unnamedplus"
 
 -- Misc.
-opt.mouse = "a"
-opt.termguicolors = true
-opt.signcolumn = "yes"
-opt.updatetime = 250
+vim.opt.mouse = "a"
+vim.opt.termguicolors = true
+vim.opt.signcolumn = "yes"
+vim.opt.updatetime = 250
+
+-- Make Nvim background inherit terminal opacity
+vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
