@@ -1,0 +1,9 @@
+font-family = ProFontWindowsNerdFontPropo
+font-size = 14
+cursor-style = block
+cursor-style-blink = false
+
+theme = Kanagawabones
+
+quit-after-last-window-closed = false
+quit-after-last-window-closed-delay = 5m
