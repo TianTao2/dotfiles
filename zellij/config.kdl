@@ -1,6 +1,6 @@
 // Minimal UI
 default_layout "compact"
-pane_frames false
+pane_frames true
 pane_viewport_serialization true
 
 auto_layout false
@@ -31,4 +31,13 @@ keybinds {
         bind "Alt -" { Resize "Decrease"; }
         bind "Alt ." { Resize "Increase"; }
     }
+}
+simplified_ui true
+theme "ayu-mirage"
+terminal {
+    font "JetBrainsMono Nerd Font Mono"
+    font_size 11
+    cursor_style "block"
+    cursor_blink false
+    scroll_animation_duration 1
 }
