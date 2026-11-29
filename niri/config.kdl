@@ -10,7 +10,7 @@ input {
             layout "cz"
             model "pc104"
         }
-        repeat-delay 175
+        repeat-delay 150
         repeat-rate 35
     }
 
@@ -92,7 +92,7 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#ff8f00"
+        active-color "#ffffff" //"#ff8f00"
 
         // Color of the ring on inactive monitors.
         //
