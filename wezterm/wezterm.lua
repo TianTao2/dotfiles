@@ -4,10 +4,10 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
 -- Basic config opts
-config.font = wezterm.font("JetBrainsMono Nerd Font Mono")
-config.font_size = 10
+config.font = wezterm.font("Terminess Nerd Font Mono", { weight = "Bold" })
+config.font_size = 12
 config.color_scheme = "Kanagawa Dragon (Gogh)"
-config.window_background_opacity = 0.8
+config.window_background_opacity = 1.0
 
 -- Keybind opts
 config.disable_default_key_bindings = false
