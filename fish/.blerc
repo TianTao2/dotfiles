@@ -1,0 +1,128 @@
+# Stops changing terminal emulator keyboard protocol handling behavior
+# Otherwise behaves unexpectedly for modified key sequences (Shift+..., Ctrl+..., ...)
+# internal = while ble.sh handles input; external = while external cmd handles input
+# auto - default
+bleopt term_modifyOtherKeys_internal=auto
+bleopt term_modifyOtherKeys_external=0
+
+bleopt history_share=1
+
+# Disable syntax highlighting
+bleopt highlight_syntax=
+
+# Disable highlighting based on filenames
+bleopt highlight_filename=
+
+# Disable highlighting based on variable types
+bleopt highlight_variable=
+
+# Disable auto-complete (Note: auto-complete is enabled by default in bash-4.0+)
+#bleopt complete_auto_complete=
+# Tip: you may instead specify the delay of auto-complete in millisecond
+# bleopt complete_auto_delay=300
+
+# Disable auto-complete based on the command history
+#bleopt complete_auto_history=
+
+# optimized for perf -- check docs
+bleopt complete_limit_auto=2000
+
+bleopt complete_limit_auto_menu=100
+bleopt complete_timeout_auto=5000
+bleopt complete_timeout_compvar=200
+bleopt complete_polling_cycle=50
+
+bleopt complete_menu_maxlines=10
+bleopt complete_menu_style=dense
+
+# Disable ambiguous completion
+#bleopt complete_ambiguous=
+
+# Disable menu-complete by TAB
+#bleopt complete_menu_complete=
+
+# Disable menu filtering (Note: auto-complete is enabled by default in bash-4.0+)
+bleopt complete_menu_filter=
+
+# Disable EOF marker like "[ble: EOF]"
+bleopt prompt_eol_mark=''
+# Tip: you may instead specify another string:
+bleopt prompt_eol_mark='⏎'
+
+# Disable error exit marker like "[ble: exit %d]"
+bleopt exec_errexit_mark=
+# Tip: you may instead specify another string:
+bleopt exec_errexit_mark=$'\e[91m[error %d]\e[m'
+
+# Disable elapsed-time marker like "[ble: elapsed 1.203s (CPU 0.4%)]"
+bleopt exec_elapsed_mark=
+# Tip: you may instead specify another string
+bleopt exec_elapsed_mark=$'\e[94m[%ss (%s %%)]\e[m'
+# Tip: you may instead change the threshold of showing the mark
+bleopt exec_elapsed_enabled='sys+usr>=10*60*1000' # e.g. ten minutes for total CPU usage
+
+# Disable exit marker like "[ble: exit]"
+bleopt exec_exit_mark=
+
+# Disable some other markers like "[ble: ...]"
+bleopt edit_marker=
+bleopt edit_marker_error=
+
+# SETTINGS from config/readline to restore Bash's READLINE
+# I modified to retain ble.sh's multiline mode
+function ble/contrib/config:readline/emacs-load-hook {
+  # Disable magic expansions
+  ble-bind -m emacs -f 'SP' self-insert
+  ble-bind -m emacs -f '/'  self-insert
+
+  # Immediately run commands with RET in isearch
+  ble-bind -m isearch -f 'C-m' isearch/accept-line
+  ble-bind -m isearch -f 'RET' isearch/accept-line
+
+  # Emulate Readline for non-incremental searches
+  ble-bind -m emacs -f 'prior'    'history-search-backward           hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x up'   'history-search-backward           hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x C-p'  'history-search-backward           hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'next'     'history-search-forward            hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x down' 'history-search-forward            hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x C-n'  'history-search-forward            hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x ,'    'history-nsearch-backward-again    hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x .'    'history-nsearch-forward-again     hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x <'    'history-nsearch-backward          hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x >'    'history-nsearch-forward           hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x n'    'history-substring-search-forward  hide-status:point=end:immediate-accept'
+  ble-bind -m emacs -f 'C-x p'    'history-substring-search-backward hide-status:point=end:immediate-accept'
+}
+blehook/eval-after-load keymap_emacs ble/contrib/config:readline/emacs-load-hook
+
+function ble/contrib/config:readline/vim-load-hook {
+  # Disable magic expansions
+  ble-bind -m vi_imap -f 'SP' self-insert
+  ble-bind -m vi_imap -f '/'  self-insert
+
+  # Discard lines with C-c
+  ble-bind -m vi_imap -f 'C-c' discard-line
+  ble-bind -m vi_nmap -f 'C-c' discard-line
+
+  # Use incremental search also in vi_nmap
+  ble-bind -m vi_nmap -f 'C-r' history-isearch-backward
+
+  # Immediately run commands with RET in isearch
+  ble-bind -m isearch -f 'C-m' isearch/accept-line
+  ble-bind -m isearch -f 'RET' isearch/accept-line
+
+  # Emulate Readline for non-incremental searches
+  ble-bind -m vi_imap -f 'prior'    'history-search-backward           hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x up'   'history-search-backward           hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x C-p'  'history-search-backward           hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'next'     'history-search-forward            hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x down' 'history-search-forward            hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x C-n'  'history-search-forward            hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x ,'    'history-nsearch-backward-again    hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x .'    'history-nsearch-forward-again     hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x <'    'history-nsearch-backward          hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x >'    'history-nsearch-forward           hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x n'    'history-substring-search-forward  hide-status:point=end:immediate-accept'
+  ble-bind -m vi_imap -f 'C-x p'    'history-substring-search-backward hide-status:point=end:immediate-accept'
+}
+blehook/eval-after-load keymap_vi ble/contrib/config:readline/vim-load-hook
