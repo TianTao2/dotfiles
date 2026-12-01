@@ -1,0 +1,102 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "semantic_tokens": "combined",
+  "theme": {
+    "mode": "system",
+    "light": "Koda Light",
+    "dark": "Koda Moss"
+  },
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "format_on_save": "on",
+  "buffer_font_size": 12.0,
+  "markdown_preview": {},
+  "agent_ui_font_size": 14.0,
+  "ui_font_size": 15.0,
+  "buffer_font_weight": 400.0,
+  "show_wrap_guides": true,
+  "wrap_guides": [120],
+  "preferred_line_length": 100,
+  "vim": {
+    "cursor_shape": {
+      "insert": "bar",
+    },
+  },
+  "toolbar": {
+    "code_actions": false,
+    "breadcrumbs": true,
+  },
+  "helix_mode": false,
+  "vim_mode": true,
+  "cursor_blink": false,
+  "status_bar": {
+    "show_active_file": true,
+    "line_endings_button": true,
+  },
+  "terminal": {
+    "font_family": ".ZedMono",
+    "font_size": 12.0,
+  },
+  "proxy": "",
+  "disable_ai": true,
+  "project_panel": {
+    "bold_folder_labels": true,
+    "default_width": 350.0,
+    "entry_spacing": "comfortable",
+    "dock": "left",
+    "git_status_indicator": true,
+  },
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": true,
+  },
+  "tabs": {
+    "show_close_button": "always",
+    "close_position": "right",
+    "file_icons": true,
+    "git_status": true,
+  },
+  "title_bar": {
+    "button_layout": "platform_default",
+    "show_branch_status_icon": true,
+    "show_menus": false,
+  },
+  "minimap": {
+    "max_width_columns": 120,
+    "show": "always",
+  },
+  "relative_line_numbers": "wrapped",
+  "when_closing_with_no_tabs": "close_window",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "agent_servers": {
+    "cursor": {
+      "type": "registry",
+    },
+    "github-copilot-cli": {
+      "type": "registry",
+    },
+    "codex-acp": {
+      "type": "registry",
+    },
+    "claude-acp": {
+      "type": "registry",
+    },
+  },
+  "base_keymap": "Zed",
+  "icon_theme": {
+    "mode": "system",
+    "light": "JetBrains New UI Icons (Light)",
+    "dark": "JetBrains New UI Icons (Dark)"
+  },
+}
