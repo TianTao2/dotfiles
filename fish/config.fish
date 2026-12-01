@@ -5,12 +5,24 @@ if status is-interactive
     zoxide init fish | source
 
     # Aliases
-    alias ls='eza'
+    #alias ls='eza'
+    alias ls='lsd'
+
     alias cat='bat'
     alias cd='z'
     alias find='fd'
     alias grep='rg'
+
     alias du='dust'
+    alias df='duf'
+
+    alias ps='procs'
+    alias tree='broot'
+
+    #alias top='btm'
+    alias top='gtop'
+
+    alias curl='curlie'
 
     fastfetch
 end
