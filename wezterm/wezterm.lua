@@ -3,11 +3,11 @@ local wezterm = require("wezterm")
 -- This will hold the configuration.
 local config = wezterm.config_builder()
 
--- Basic config opts
+-- Basic config opts.75
 config.font = wezterm.font("Terminess Nerd Font Mono", { weight = "Bold" })
 config.font_size = 12
 config.color_scheme = "Kanagawa Dragon (Gogh)"
-config.window_background_opacity = 1.0
+config.window_background_opacity = 0.75
 
 -- Keybind opts
 config.disable_default_key_bindings = false

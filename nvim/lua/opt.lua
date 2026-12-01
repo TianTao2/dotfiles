@@ -8,7 +8,7 @@ vim.opt.expandtab = true -- use spaces instead of literal tabs
 vim.opt.smartindent = true
 
 -- Line length
-vim.opt.colorcolumn = "100"
+vim.opt.colorcolumn = "120"
 
 -- Line numbers
 vim.opt.number = true
@@ -44,3 +44,28 @@ vim.opt.updatetime = 250
 
 -- Make Nvim background inherit terminal opacity
 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+
+if vim.g.neovide then
+  vim.o.guifont = "JetBrainsMono Nerd Font Mono:h9"
+
+  vim.opt.linespace = 0
+  vim.g.neovide_scale_factor = 1.0
+  vim.g.neovide_floating_shadow = false
+
+  vim.g.neovide_opacity = 1.0
+  vim.g.neovide_normal_opacity = 1.0
+
+  vim.g.neovide_cursor_antialiasing = true
+
+  vim.g.neovide_position_animation_length = 0.1
+  vim.g.neovide_scroll_animation_length = 0.1
+
+  vim.g.neovide_progress_bar_enabled = true
+  vim.g.neovide_progress_bar_height = 5.0
+  vim.g.neovide_progress_bar_animation_speed = 200.0
+  vim.g.neovide_progress_bar_hide_delay = 0.2
+
+  vim.g.neovide_cursor_animation_length = 0.1
+  vim.g.neovide_cursor_short_animation_length = 0.04
+  vim.g.neovide_cursor_trail_size = 1.0
+end

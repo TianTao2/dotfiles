@@ -158,7 +158,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // https://niri-wm.github.io/niri/Configuration:-Animations
 animations {
     off
-    slowdown 0.5
+    slowdown 0.35
 }
 
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
