@@ -1,8 +1,3 @@
-HISTCONTROL=ignoredups
-HISTSIZE=10000
-HISTFILESIZE=10000
-EDITOR=nvim
-
 # Display the current Git branch in the Bash prompt
 function git_branch() {
     if [ -d .git ] ; then
@@ -21,6 +16,7 @@ eval "$(zoxide init bash)"
 
 # Initialize unified config
 # source -- ~/.bash_profile
+source -- ~/.profile
 
 # Add uv to path
 # export PATH="/home/sam_sepi0l/.local/bin:$PATH"
