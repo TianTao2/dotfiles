@@ -76,7 +76,46 @@ PopupWindow {
                     width: scroll.availableWidth
                     spacing: 8
 
-                    Heading { text: "AUDIO · PIPEWIRE" }
+                    Heading { text: "MASTER VOLUME · OSS" }
+                    Text {
+                        Layout.fillWidth: true
+                        text: "FreeBSD default output · " + popup.audio.ossDevice
+                        color: popup.theme.fg
+                        font.family: popup.theme.fontFamily
+                        font.pixelSize: popup.theme.fontSize
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Button {
+                            text: popup.audio.ossMuted ? "Unmute" : "Mute"
+                            enabled: popup.audio.ossVolume >= 0
+                            onClicked: popup.audio.toggleOssMute()
+                        }
+                        Slider {
+                            Layout.fillWidth: true
+                            from: 0
+                            to: 100
+                            stepSize: 1
+                            enabled: popup.audio.ossVolume >= 0
+                            value: Math.max(0, popup.audio.ossVolume)
+                            onMoved: popup.audio.setOssVolume(value)
+                        }
+                        Text {
+                            text: popup.audio.ossVolume < 0 ? "—" : popup.audio.ossVolume + "%"
+                            color: popup.theme.accent
+                            font.family: popup.theme.fontFamily
+                            font.pixelSize: popup.theme.fontSize
+                        }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        visible: popup.audio.ossError !== ""
+                        text: popup.audio.ossError
+                        color: popup.theme.fg
+                        wrapMode: Text.Wrap
+                    }
+                    Rule {}
+                    Heading { text: "SOFTWARE VOLUME · PIPEWIRE" }
                     Text {
                         Layout.fillWidth: true
                         text: popup.audio.deviceName(popup.audio.sink)
