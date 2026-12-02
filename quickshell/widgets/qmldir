@@ -1,0 +1,13 @@
+CalendarPopup 1.0 CalendarPopup.qml
+ClockDock 1.0 ClockDock.qml
+ForecastCard 1.0 ForecastCard.qml
+PowerMenu 1.0 PowerMenu.qml
+ReservedSpace 1.0 ReservedSpace.qml
+StatusDock 1.0 StatusDock.qml
+TrayDock 1.0 TrayDock.qml
+WeatherForecast 1.0 WeatherForecast.qml
+WorkspaceDock 1.0 WorkspaceDock.qml
+LevelPopup 1.0 LevelPopup.qml
+AudioPopup 1.0 AudioPopup.qml
+AudioDeviceRow 1.0 AudioDeviceRow.qml
+AudioLevel 1.0 AudioLevel.qml

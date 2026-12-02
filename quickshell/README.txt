@@ -1,17 +1,46 @@
-Quickshell Islands — FreeBSD / Niri
-Copy shell.qml, Chip.qml, StatusIcon.qml and stats.sh into a clean ~/.config/quickshell directory.
-Requires Quickshell, Niri, curl; no Linux utilities or doas required.
-Start: quickshell -p ~/.config/quickshell/shell.qml
-Click clock to toggle calendar and weather. Click power symbol to toggle menu.
-Power actions execute immediately except Niri logout, which retains confirmation.
-Weather location: edit weatherUrl in shell.qml. Forecast is tomorrow through day five.
-RAM is estimated as total pages minus free and inactive pages. CPU uses counter deltas.
-Wi-Fi interface defaults to wlan0. Mixer uses the default audio device.
-A transparent input-masked panel reserves 36 px; expandable islands overlay windows.
+Quickshell Islands — modular FreeBSD / Niri configuration
+========================================================
 
-V3: flush top edge, centered controls, power menu icons, event-driven Niri workspaces.
-Requires Qt 6.7+ for per-corner rectangle radii.
+Based on the uploaded working configuration (Quickshell 0.3.2).
+Requires Niri, Quickshell, curl at /usr/local/bin/curl, and a D-Bus session.
 
-V5: concave top-edge joins, 210 ms popup reveal, 230 ms directional calendar slide.
-Copy all files, including DockShape.qml, MonthGrid.qml and qmldir.
-Outside-click dismissal remains immediate to preserve the compositor grab.
+INSTALL
+Extract into a NEW directory, not over the old configuration. Test with:
+    quickshell -p ~/.config/quickshell-refactored/shell.qml
+Stop the existing shell first to avoid duplicate panels/tray watchers.
+Keep the original configuration as a backup.
+
+WHERE TO EDIT
+Theme.qml                 Colours, font families/sizes, gaps, date format,
+                          dock dimensions, popup padding, animation times.
+shell.qml                 Screen-specific composition and shared services.
+widgets/WorkspaceDock.qml Workspace layout and selection.
+widgets/ClockDock.qml     Clock and curved edge attachment.
+widgets/CalendarPopup.qml Calendar popup and month navigation/animation.
+components/MonthGrid.qml  Calendar date cells.
+widgets/WeatherForecast.qml Current weather and five-day forecast layout.
+widgets/ForecastCard.qml  Individual weather icon, label and temperatures.
+widgets/StatusDock.qml    Status order, spacing and power button.
+widgets/TrayDock.qml      Tray visibility, spacing, icons and native menus.
+widgets/PowerMenu.qml     Logout/reboot/shutdown commands.
+widgets/ReservedSpace.qml Screen space reservation.
+services/WeatherService.qml Location, API, parsing, retry intervals.
+services/NiriService.qml  Niri event stream and workspace actions.
+services/SystemStats.qml  CPU delta calculation and statistics parsing.
+scripts/stats.sh          FreeBSD sysctl/mixer/ifconfig commands (wlan0).
+components/StatusIcon.qml Vector icons.
+components/Chip.qml       Shared clickable control.
+components/DockShape.qml  Concave screen-edge shape.
+
+NOTES
+The original chip font (monospace, 13 px) and other font settings
+(JetBrains Mono Nerd Font, 12 px) are preserved separately in Theme.qml.
+Tray left/right clicks open a menu when one exists; middle click remains
+secondary activation. UseQApplication is required; keep the startup pragma.
+The forecast uses one record per day, five equal-width cards, constrained
+condition labels and a single-line temperature string. Missing values are
+shown as an em dash rather than a misleading zero. Actual weather conditions
+are taken from the API, not inferred. Outside-click dismissal is immediate.
+
+Validation: archive and script syntax checked; native Quickshell/FreeBSD
+runtime not available in the build environment. Test before replacing old files.

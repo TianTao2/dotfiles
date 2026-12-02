@@ -1,0 +1,8 @@
+Requires the modular refactored config and the previous slider update.
+Native Quickshell.Services.Pipewire must be available in the installed build.
+Back up before extracting. This patch replaces shell.qml, StatusDock.qml and
+both qmldir files; if locally customized, merge the changes instead.
+Theme.qml, LevelPopup.qml and other widgets are unchanged.
+The audio popup controls PipeWire nodes, not direct OSS-only clients.
+Default device selection does not guarantee moving manually routed streams.
+Pavucontrol button requires pavucontrol installed separately.
