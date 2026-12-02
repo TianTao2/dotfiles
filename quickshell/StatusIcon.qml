@@ -35,11 +35,19 @@ Canvas {
             else { arc(12,12,5,-0.75,0.75); if(level>50) arc(12,12,9,-0.75,0.75) }
             break
         case "wifi":
-            if(value!=="On") c.globalAlpha=0.45
-            arc(12,19,15,-2.35,-0.79); arc(12,19,10,-2.35,-0.79); arc(12,19,5,-2.35,-0.79)
-            c.beginPath(); c.arc(12,19,1,0,Math.PI*2); c.fill()
-            c.globalAlpha=1
-            if(value!=="On") line([[3,3],[21,21]])
+            if (value === "") c.globalAlpha = 0.45
+
+            arc(12,19,15,-2.35,-0.79)
+            arc(12,19,10,-2.35,-0.79)
+            arc(12,19,5,-2.35,-0.79)
+
+            c.beginPath()
+            c.arc(12,19,1,0,Math.PI*2)
+            c.fill()
+
+            c.globalAlpha = 1
+
+            if (value === "") line([[3,3],[21,21]])
             break
         case "ram":
             c.strokeRect(2,6,20,11)

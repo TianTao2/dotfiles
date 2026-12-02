@@ -13,7 +13,7 @@ ShellRoot {
     property string ram: "?"
     property string battery: "?"
     property string volume: "?"
-    property string wifi: "?"
+    property string wifi: ""
     property var weather: null
     property string weatherError: "Loading forecast…"
     property string weatherUrl: "https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FPrague&forecast_days=6"
@@ -46,7 +46,7 @@ ShellRoot {
         ram=v.ram && v.ram!=="?" ? v.ram+"%" : "?"
         volume=v.volume && v.volume!=="?" ? v.volume+"%" : "?"
         battery=Number(v.battery)>=0 && v.battery!=="" ? v.battery+"%"+(v.ac==="1"?" +":"") : "N/A"
-        wifi=v.wifi==="associated" ? "On" : v.wifi==="unknown" ? "?" : "Off"
+        wifi = v.wifi || ""
     }
     function workspaceEvent(line) {
         try {
@@ -234,11 +234,11 @@ ShellRoot {
                     RowLayout { id: statusRow; anchors.centerIn: parent; spacing: 12
                             Repeater {
                                 model: [
-                                    {kind: "battery", value: root.battery},
+                                    {kind: "cpu", value: root.cpu},
+                                    {kind: "ram", value: root.ram},
                                     {kind: "volume", value: root.volume},
                                     {kind: "wifi", value: root.wifi},
-                                    {kind: "ram", value: root.ram},
-                                    {kind: "cpu", value: root.cpu}
+                                    {kind: "battery", value: root.battery}
                                 ]
                                 Row {
                                     required property var modelData
@@ -246,7 +246,7 @@ ShellRoot {
                                     height: implicitHeight
                                     Layout.alignment: Qt.AlignVCenter
                                     StatusIcon { anchors.verticalCenter: parent.verticalCenter; kind: modelData.kind; value: modelData.value; tint: root.fg }
-                                    Text { anchors.verticalCenter: parent.verticalCenter; visible: modelData.kind !== "wifi"; text: modelData.value; color: root.fg; font.pixelSize: 12; font.family: "monospace" }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; visible: modelData.kind !== "wifi" || modelData.value !== ""; text: modelData.value; textFormat: Text.PlainText; color: root.fg; font.pixelSize: 12; font.family: "monospace" }
                                 }
                             }
                             Chip { iconKind: "power"; selected: powerPopup.visible; onClicked: { calendarPopup.visible=false; powerPopup.visible=!powerPopup.visible } }
