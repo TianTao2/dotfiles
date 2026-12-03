@@ -11,9 +11,7 @@ ShellRoot {
     property date now: new Date()
 
     Theme {
-
         id: settings
-
     }
     NiriService {
         id: niriService
@@ -26,6 +24,17 @@ ShellRoot {
     }
     WeatherService {
         id: weatherBackend
+    }
+
+    NotificationService {
+        id: notificationService
+        limit: settings.notificationLimit
+    }
+
+    NotificationStack {
+        screen: Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
+        theme: settings
+        notifications: notificationService.notifications
     }
 
     Timer {
@@ -52,6 +61,7 @@ ShellRoot {
                 screen: output.modelData
                 theme: settings
                 niri: niriService
+                stats: systemStats
             }
 
             ClockDock {

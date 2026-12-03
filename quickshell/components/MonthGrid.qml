@@ -9,6 +9,8 @@ GridLayout {
     property color muted: "#9299a7"
     property color accent: "#a8b8d5"
     property color bg: "#101216"
+    property string fontFamily: "Terminess Nerd Font Mono"
+    property int fontSize: 16
     columns: 7
     rowSpacing: 3
     columnSpacing: 3
@@ -20,7 +22,8 @@ GridLayout {
             horizontalAlignment: Text.AlignHCenter
             text: modelData
             color: grid.muted
-            font.pixelSize: 12
+            font.family: grid.fontFamily
+            font.pixelSize: grid.fontSize
         }
     }
     Repeater {
@@ -39,7 +42,8 @@ GridLayout {
                 text: dayCell.dayDate.getDate()
                 color: dayCell.today ? grid.bg : dayCell.dayDate.getMonth() === grid.month.getMonth() ? grid.fg : grid.muted
                 opacity: dayCell.dayDate.getMonth() === grid.month.getMonth() ? 1 : 0.45
-                font.pixelSize: 13
+                font.family: grid.fontFamily
+                font.pixelSize: grid.fontSize
             }
         }
     }

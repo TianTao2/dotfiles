@@ -92,7 +92,7 @@ PopupWindow {
                 popup.level = -1
             } else if (popup.pendingLevel >= 0) {
                 debounce.restart()
-            } else if (popup.visible && !levelSlider.pressed) {
+            } else if ((popup.visible || popup.brightness) && !levelSlider.pressed) {
                 popup.refresh()
             }
         }
@@ -107,8 +107,9 @@ PopupWindow {
     Timer {
         interval: 1500
         repeat: true
-        running: popup.visible
-        onTriggered: if (popup.errorMessage === "") popup.refresh()
+        running: popup.brightness || popup.visible
+        triggeredOnStart: true
+        onTriggered: popup.refresh()
     }
 
     Item {

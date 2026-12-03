@@ -48,7 +48,7 @@ Rectangle {
             text: card.service.condition(card.day.code)
             color: card.theme.fg
             font.family: card.theme.fontFamily
-            font.pixelSize: Math.min(11, card.theme.fontSize)
+            font.pixelSize: card.theme.fontSize
         }
 
         Text {
@@ -57,9 +57,9 @@ Rectangle {
             text: card.service.temperature(card.day.high) + " / " + card.service.temperature(card.day.low)
             color: card.theme.accent
             font.family: card.theme.fontFamily
-            font.pixelSize: Math.min(11, card.theme.fontSize)
+            font.pixelSize: card.theme.fontSize
             fontSizeMode: Text.HorizontalFit
-            minimumPixelSize: 8
+            minimumPixelSize: 12
         }
     }
 }

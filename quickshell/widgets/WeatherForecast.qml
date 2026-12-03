@@ -9,15 +9,44 @@ ColumnLayout {
     required property var service
     spacing: 10
 
-    Text {
-        text: forecast.service.locationName + "  /  WEATHER"
-        color: forecast.theme.muted
-        font.family: forecast.theme.fontFamily
-        font.pixelSize: forecast.theme.fontSize
-        font.letterSpacing: 1
+    property bool searchOpen: false
+    function closeSearch() { searchOpen = false }
+
+    RowLayout {
+        Layout.fillWidth: true
+        Text {
+            Layout.fillWidth: true
+            text: forecast.service.locationName + " / WEATHER"
+            color: forecast.theme.muted
+            font.family: forecast.theme.fontFamily
+            font.pixelSize: forecast.theme.fontSize
+            elide: Text.ElideRight
+        }
+        Chip {
+            theme: forecast.theme
+            label: forecast.searchOpen ? "Close" : "Search"
+            onClicked: {
+                forecast.searchOpen = !forecast.searchOpen
+                if (forecast.searchOpen) locationSearch.begin()
+            }
+        }
+    }
+
+    LocationSearch {
+        id: locationSearch
+        Layout.fillWidth: true
+        visible: forecast.searchOpen
+        theme: forecast.theme
+        onSelected: function(place) {
+            forecast.service.selectLocation(place, true)
+            forecast.closeSearch()
+        }
     }
 
     Text {
+        visible: !forecast.searchOpen
+        Layout.fillWidth: true
+        wrapMode: Text.Wrap
         text: forecast.service.weather
             ? forecast.service.temperature(forecast.service.weather.current.temperature_2m)
                 + "C  ·  " + forecast.service.condition(forecast.service.weather.current.weather_code)
@@ -28,7 +57,7 @@ ColumnLayout {
     }
 
     Text {
-        visible: forecast.service.weather !== null && forecast.service.weatherError !== ""
+        visible: !forecast.searchOpen && forecast.service.weather !== null && forecast.service.weatherError !== ""
         text: forecast.service.weatherError + " (cached)"
         color: forecast.theme.muted
         font.family: forecast.theme.fontFamily
@@ -38,7 +67,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         spacing: 4
-        visible: forecast.service.days.length > 0
+        visible: !forecast.searchOpen && forecast.service.days.length > 0
 
         Repeater {
             model: forecast.service.days

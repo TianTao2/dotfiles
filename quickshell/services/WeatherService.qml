@@ -4,7 +4,7 @@ import QtQuick
 
 Scope {
     id: service
-    property string locationName: "BRNO"
+    property string locationName: "Brno, Czechia"
     property real latitude: 49.1951
     property real longitude: 16.6068
     property string timezone: "Europe/Prague"
@@ -16,6 +16,49 @@ Scope {
         + "&current=temperature_2m,weather_code"
         + "&daily=weather_code,temperature_2m_max,temperature_2m_min"
         + "&timezone=" + encodeURIComponent(timezone) + "&forecast_days=6"
+
+    property bool refreshPending: false
+    property string requestedUrl: ""
+
+    function selectLocation(place, persist) {
+        if (!place || typeof place.name !== "string"
+                || !Number.isFinite(place.latitude) || !Number.isFinite(place.longitude))
+            return
+        locationName = place.name + (place.country ? ", " + place.country : "")
+        latitude = place.latitude
+        longitude = place.longitude
+        timezone = place.timezone || "auto"
+        weather = null
+        days = []
+        weatherError = "Loading forecast…"
+        if (persist) locationFile.setText(JSON.stringify(place))
+        refreshPending = true
+    }
+
+    FileView {
+        id: locationFile
+        path: Qt.resolvedUrl("../weather-location.json")
+        printErrors: false
+        onLoaded: {
+            try { service.selectLocation(JSON.parse(text()), false) }
+            catch (e) { console.warn("Invalid saved weather location:", e) }
+        }
+    }
+
+    function refresh() {
+        if (forecast.running) { refreshPending = true; return }
+        refreshPending = false
+        requestedUrl = weatherUrl
+        forecast.command = ["/usr/local/bin/curl", "-fsS", "--max-time", "15", requestedUrl]
+        forecast.running = true
+    }
+
+    Timer {
+        interval: 100
+        repeat: true
+        running: service.refreshPending && !forecast.running
+        onTriggered: service.refresh()
+    }
 
     function temperature(value) {
         return typeof value === "number" && Number.isFinite(value)
@@ -62,12 +105,12 @@ Scope {
 
     Process {
         id: forecast
-        command: ["/usr/local/bin/curl", "-fsS", "--max-time", "15", service.weatherUrl]
         stderr: StdioCollector {
             onStreamFinished: if (text.trim() !== "") console.error("Weather curl:", text)
         }
         stdout: StdioCollector {
             onStreamFinished: {
+                if (service.requestedUrl !== service.weatherUrl || service.refreshPending) return
                 try {
                     service.parseForecast(text)
                 } catch (error) {
@@ -83,6 +126,6 @@ Scope {
         repeat: true
         running: true
         triggeredOnStart: true
-        onTriggered: if (!forecast.running) forecast.running = true
+        onTriggered: if (!forecast.running) service.refresh()
     }
 }

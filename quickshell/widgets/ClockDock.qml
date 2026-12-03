@@ -25,7 +25,7 @@ PanelWindow {
         anchors.fill: parent
         fillColor: theme.bg
         strokeColor: theme.border
-        curve: theme.radius
+        curve: 16
         Chip {
             theme: centerDock.theme
             id: clock

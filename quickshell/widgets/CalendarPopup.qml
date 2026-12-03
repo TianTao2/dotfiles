@@ -3,7 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../components"
 
-PopupWindow {
+PanelWindow {
     id: calendarPopup
     required property var theme
     required property var dock
@@ -12,19 +12,25 @@ PopupWindow {
     property int monthOffset: 0
     readonly property date month: new Date(now.getFullYear(), now.getMonth() + monthOffset, 1)
 
-    anchor.window: dock
-    anchor.rect.x: (dock.width - width) / 2
-    anchor.rect.y: dock.height
+    screen: dock.screen
 
-    grabFocus: true
+    anchors {
+        top: true
+        bottom: true
+        left: true
+        right: true
+    }
+
+    exclusionMode: ExclusionMode.Ignore
+    focusable: true
+
     visible: false
 
-    implicitWidth: theme.calendarWidth
-    implicitHeight: calendarColumn.implicitHeight + 2 * theme.calendarPadding
     color: "transparent"
     onVisibleChanged: {
         if (visible) calendarPopupReveal.restart()
         else {
+            weatherForecast.closeSearch()
             calendarPopupReveal.stop()
             monthSlide.stop()
             currentMonthGrid.x = 0
@@ -35,23 +41,41 @@ PopupWindow {
         anchors.fill: parent
         clip: true
 
+        // Capture clicks outside the calendar on the entire output.
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onPressed: calendarPopup.visible = false
+        }
+
         Rectangle {
             id: calendarPopupSurface
 
-            width: parent.width
-            height: parent.height
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: theme.calendarWidth
+            height: calendarColumn.implicitHeight + 2 * theme.calendarPadding
+            y: theme.dockHeight
+            z: 1
 
             color: theme.bg
             radius: theme.radius
             border.color: theme.border
+
+            // Consume clicks on empty space inside the calendar.
+            // Interactive content is stacked above this area.
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+            }
+
             ParallelAnimation {
                 id: calendarPopupReveal
 
                 NumberAnimation {
                     target: calendarPopupSurface
                     property: "y"
-                    from: -28
-                    to: 0
+                    from: theme.dockHeight - 28
+                    to: theme.dockHeight
                     duration: theme.revealDuration
                     easing.type: Easing.OutCubic
                 }
@@ -126,6 +150,8 @@ PopupWindow {
                         month: monthViewport.oldMonth
                         todayDate: calendarPopup.now
                         visible: monthSlide.running
+                        fontFamily: theme.fontFamily
+                        fontSize: theme.fontSize
                         fg: theme.fg
                         muted: theme.muted
                         accent: theme.accent
@@ -137,6 +163,8 @@ PopupWindow {
                         width: parent.width
                         month: calendarPopup.month
                         todayDate: calendarPopup.now
+                        fontFamily: theme.fontFamily
+                        fontSize: theme.fontSize
                         fg: theme.fg
                         muted: theme.muted
                         accent: theme.accent
@@ -172,6 +200,7 @@ PopupWindow {
 
                 }
                 WeatherForecast {
+                    id: weatherForecast
                     Layout.fillWidth: true
                     theme: calendarPopup.theme
                     service: calendarPopup.weatherService

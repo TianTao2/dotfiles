@@ -51,12 +51,15 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 12
             Repeater {
-                model: ["cpu", "ram", "volume", "wifi", "battery"]
+                model: ["cpu", "ram", "volume", "battery", "brightness"]
                 Item {
                     id: indicator
                     required property string modelData
                     readonly property string reading: modelData === "volume"
-                        ? statusDock.audio.volumeLabel : statusDock.stats[modelData]
+                        ? statusDock.audio.volumeLabel
+                        : modelData === "brightness"
+                            ? (brightnessPopup.level < 0 ? "?" : brightnessPopup.level + "%")
+                            : statusDock.stats[modelData]
                     implicitWidth: indicatorContent.implicitWidth
                     implicitHeight: indicatorContent.implicitHeight
                     Layout.alignment: Qt.AlignVCenter
@@ -64,7 +67,7 @@ PanelWindow {
                     Row {
                         id: indicatorContent
                         anchors.centerIn: parent
-                        spacing: 4
+                        spacing: 5
 
                         StatusIcon {
                             anchors.verticalCenter: parent.verticalCenter
@@ -76,7 +79,9 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: indicator.modelData !== "wifi" || indicator.reading !== ""
-                            text: indicator.reading
+                            text: indicator.modelData === "battery" && indicator.reading.endsWith(" +")
+                                ? "+ " + indicator.reading.slice(0, -2)
+                                : indicator.reading
                             textFormat: Text.PlainText
                             color: theme.fg
                             font.family: theme.fontFamily
@@ -86,7 +91,7 @@ PanelWindow {
 
                     MouseArea {
                         anchors.fill: parent
-                        enabled: indicator.modelData === "volume" || indicator.modelData === "battery"
+                        enabled: indicator.modelData === "volume" || indicator.modelData === "brightness"
                         cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                         onClicked: statusDock.togglePopup(
                             indicator.modelData === "volume" ? volumePopup : brightnessPopup,

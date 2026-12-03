@@ -2,3 +2,7 @@ NiriService 1.0 NiriService.qml
 SystemStats 1.0 SystemStats.qml
 WeatherService 1.0 WeatherService.qml
 AudioService 1.0 AudioService.qml
+
+NotificationService 1.0 NotificationService.qml
+
+GeocodingService 1.0 GeocodingService.qml

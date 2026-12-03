@@ -11,3 +11,8 @@ LevelPopup 1.0 LevelPopup.qml
 AudioPopup 1.0 AudioPopup.qml
 AudioDeviceRow 1.0 AudioDeviceRow.qml
 AudioLevel 1.0 AudioLevel.qml
+
+NotificationStack 1.0 NotificationStack.qml
+NotificationCard 1.0 NotificationCard.qml
+
+LocationSearch 1.0 LocationSearch.qml
