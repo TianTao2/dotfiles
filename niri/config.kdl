@@ -130,7 +130,7 @@ layout {
 // AUTOSTART
 spawn-at-startup "noctalia"
 //spawn-at-startup "oniri"
-//spawn-sh-at-startup "sleep 20 | pkill nm-applet"
+//spawn-sh-at-startup "pkill nm-applet"
 spawn-sh-at-startup "pkill blueman-applet"
 
 
@@ -157,7 +157,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // The wiki explains how to configure individual animations:
 // https://niri-wm.github.io/niri/Configuration:-Animations
 animations {
-    off
+    // off
     slowdown 0.35
 }
 
