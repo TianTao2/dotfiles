@@ -6,8 +6,9 @@ QtObject {
 
     readonly property color muted: "#9299a7"
 
-    readonly property color workspaceActive: "#6666ff"
-    readonly property int workspaceDiameter: 22
+    readonly property color workspaceActive: "#ed984e"
+    readonly property int workspaceUnderlineWidth: 14
+    readonly property int workspaceUnderlineHeight: 3
 
     readonly property int notificationWidth: 340
     readonly property int notificationTimeout: 5000
@@ -18,10 +19,10 @@ QtObject {
 
     readonly property color card: "#111111"
 
-    readonly property string fontFamily: "Iosevka Nerd Font Mono"
-    readonly property int fontSize: 16
-    readonly property string chipFontFamily: "Iosevka Nerd Font Mono"
-    readonly property int chipFontSize: 16
+    readonly property string fontFamily: "JetBrainsMono Nerd Font"
+    readonly property int fontSize: 14
+    readonly property string chipFontFamily: "JetBrainsMono Nerd Font"
+    readonly property int chipFontSize: 14
 
     readonly property int gap: 3
     readonly property int dockHeight: 36

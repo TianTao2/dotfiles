@@ -50,10 +50,29 @@ PanelWindow {
                         width: workspaceDock.theme.workspaceDiameter
                         height: width
                         radius: width / 2
-                        color: workspace.active ? workspaceDock.theme.workspaceActive
-                            : workspaceMouse.containsMouse ? workspaceDock.theme.card : "transparent"
+                        color: "transparent"
                         Behavior on color {
                             ColorAnimation { duration: workspaceDock.theme.hoverDuration }
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: 1
+
+                        width: theme.workspaceUnderlineWidth
+                        height: theme.workspaceUnderlineHeight
+                        radius: height / 2
+
+                        color: theme.workspaceActive
+                        opacity: modelData.is_focused ? 1 : 0
+
+                        Behavior on opacity {
+                            NumberAnimation {
+                                duration: 120
+                                easing.type: Easing.OutCubic
+                            }
                         }
                     }
 
