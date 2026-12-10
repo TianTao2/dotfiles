@@ -1,0 +1,96 @@
+[appearance]
+font_name = "Terminess Nerd Font Mono"   # Optional custom font
+font_weight = "normal"          # Face of font_name to use (thin ... black)
+
+scale_factor = 1.15              # DPI scale factor
+opacity = 1.0                   # 0.0-1.0, every surface ashell draws
+
+blur = "never"                   # auto|always|never, compositor blur
+
+text_color = "#cdd6f4"
+workspace_colors = ["#cba6f7", "#f38ba8", "#a6e3a1", "#89b4fa"]
+special_workspace_colors = ["#fab387"]
+
+# `opacity` may instead be a table, replacing the scalar above. Any key may be
+# omitted and falls back to `default`. Keep it after every `[appearance]`
+# scalar, or those scalars become keys of this table.
+# [appearance.opacity]
+# default = 0.8
+# bar = 1.0
+# menu = 0.9
+# osd = 0.6
+# notifications = 0.9
+
+[appearance.bar]
+surface = "transparent"         # "transparent" or "solid"
+radius = "none"                 # none|sm|md|lg|xl, CSS border-radius shorthand (solid only)
+margin = "none"                 # none|xxs..xxl|number(pixels), CSS margin shorthand
+                                # always screen pixels, not scaled by scale_factor
+padding = "xxs"                 # (default) same values, inset inside the bar
+                                # drawn inside the bar, so it does scale
+
+# Complete color with variants
+[appearance.primary_color]
+base = "#cba6f7"
+strong = "#dbbcff"
+weak = "#a385d8"
+text = "#1e1e2e"
+
+[modules]
+left = ["Workspaces"]
+center = ["Tempo"]
+right = [["SystemInfo", "Settings"], "Tray"]
+
+[system_info]
+# "Cpu", "Memory", "MemorySwap", "Temperature", "IpAddress",
+# "DownloadSpeed", "UploadSpeed", or { Disk = "/path", Name = "label" }
+indicators = ["Cpu", "Memory", "Temperature"]
+interval = 5                         # Refresh interval in seconds
+
+# CPU thresholds
+[system_info.cpu]
+warn_threshold = 60
+alert_threshold = 80
+format = "Percentage"                # "Percentage" or "Frequency"
+
+# Memory thresholds
+[system_info.memory]
+warn_threshold = 70
+alert_threshold = 85
+format = "Percentage"                # "Percentage", "Amount" or "Fraction"
+
+# Temperature thresholds (default 60/80 °C, converted when units is Fahrenheit)
+[system_info.temperature]
+warn_threshold = 60
+alert_threshold = 80
+sensor = "Cpu"
+# units = "Celsius"
+
+# Disk thresholds
+[system_info.disk]
+warn_threshold = 80
+alert_threshold = 90
+format = "Percentage"                # "Percentage" or "Fraction"
+# mounts = ["/", "/home"]
+
+[tempo]
+clock_format = "%a %d %b %R"           # chrono format string
+formats = ["%R", "%a %d %b %R"]        # Optional: formats to cycle through, overrides clock_format
+timezones = ["Europe/Prague"]
+weather_location = { City = "Brno" }   # "Current", { City = "..." } or { Coordinates = [lat, lon] }; omit to disable weather
+weather_indicator = "IconAndTemperature"  # "IconAndTemperature", "Icon" or "None"
+wind_speed_unit = "Kmh"                # Optional: "Kmh", "Mph" or "Ms"; defaults from the unit system
+
+[notifications]
+format = "%H:%M"                       # Timestamp format (chrono)
+show_timestamps = true
+show_bodies = true
+grouped = false
+toast = true                           # Show popup toasts
+toast_position = "TopRight"            # "TopLeft", "TopRight", "TopCenter", "BottomLeft", "BottomRight", "BottomCenter"
+toast_timeout = 5000                   # Milliseconds
+toast_limit = 5
+toast_max_height = 150
+history_limit = 200                    # Notifications kept in the menu, 1..=1000, at least toast_limit
+toast_timeout_bar = false              # Shrinking countdown bar on toasts
+blocklist = ["^Spotify$"]              # Regexes matched against the app name

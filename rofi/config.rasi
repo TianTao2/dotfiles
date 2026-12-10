@@ -1,0 +1,149 @@
+
+/*  Preconfigured Everforest config from GitHub
+    @theme "/home/sam_sepi0l/.local/share/rofi/themes/squared-everforest.rasi"
+*/
+
+configuration {
+    modi: "drun";
+    show-icons: true;
+    display-drun: "";
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sort: true;
+}
+
+@theme "/dev/null"
+
+/* Theme */
+* {
+    font: "Terminess Nerd Font Mono Bold 12";
+
+    bg:          #000000;
+    surface:     #111111;
+    selected:    #181818;
+    border-col:  #222222;
+    fg:          #e0e0e0;
+    muted:       #808080;
+    accent:      #b85c24;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+/* Window */
+window {
+    location: center;
+    anchor: center;
+    width: 440px;
+
+    background-color: @bg;
+
+    border: 1px solid;
+    border-color: @border-col;
+    border-radius: 10px;
+
+    padding: 10px;
+}
+
+/* Layout */
+mainbox {
+    spacing: 8px;
+    children: [ inputbar, listview, footer ];
+}
+
+/* Search bar */
+inputbar {
+    background-color: @surface;
+    border-radius: 6px;
+    padding: 10px;
+    spacing: 8px;
+
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @muted;
+}
+
+entry {
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+    text-color: @fg;
+}
+
+/* Application list */
+listview {
+    columns: 1;
+    lines: 10;
+    spacing: 3px;
+    padding: 0px;
+
+    scrollbar: false;
+    fixed-height: true;
+    fixed-columns: true;
+    dynamic: true;
+    cycle: true;
+}
+
+/* Application entries */
+element {
+    padding: 7px 10px;
+    spacing: 14px;
+    border-radius: 6px;
+
+    children: [ element-icon, element-text ];
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @bg;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color: @fg;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+    highlight: bold #b85c24;
+}
+
+/* Footer */
+footer {
+    orientation: horizontal;
+    children: [ textbox-footer, num-filtered-rows,
+                textbox-separator, num-rows ];
+
+    expand: false;
+    border: 1px 0px 0px 0px;
+    border-color: @border-col;
+    padding: 8px 4px 0px 4px;
+    spacing: 4px;
+}
+
+textbox-footer {
+    str: "Did you know you could go fuck yourself?";
+    text-color: @muted;
+    expand: true;
+}
+
+textbox-separator {
+    str: "/";
+    text-color: @muted;
+    expand: false;
+}
+
+num-filtered-rows,
+num-rows {
+    text-color: @muted;
+    expand: false;
+}
