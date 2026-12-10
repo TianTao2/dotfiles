@@ -1,5 +1,18 @@
 vim.g.mapleader = " "
 
+-- Toggle explorer/buffer
+vim.keymap.set("n", "<leader>o", function()
+  local explorer = Snacks.picker.get({ source = "explorer" })[1]
+
+  if not explorer then
+    Snacks.explorer()
+  elseif explorer:is_focused() then
+    vim.cmd "wincmd p"
+  else
+    explorer:focus()
+  end
+end, { desc = "Switch focus between editor and explorer" })
+
 -- Telescope keybinds
 local builtin = require "telescope.builtin"
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope: Find files" })
