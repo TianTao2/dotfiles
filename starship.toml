@@ -6,21 +6,21 @@
 #"""
 #format = '$all'
 
-[localip]
-ssh_only = false
-format = '📟 [$localipv4](bold red) '
-disabled = false
+# [localip]
+# ssh_only = false
+# format = '📟 [$localipv4](bold red) '
+# disabled = false
 
 [username]
-style_user = "green bold"
-style_root = "red bold"
-format = "[$user]($style) "
+style_user = "red bold"
+style_root = "white bold"
+format = "[$user]($style)"
 disabled = false
 show_always = true
 
 [hostname]
 ssh_only = false
-format = 'on [$hostname](bold yellow) '
+format = '@[$hostname](bold yellow) '
 trim_at = "."
 disabled = false
 
